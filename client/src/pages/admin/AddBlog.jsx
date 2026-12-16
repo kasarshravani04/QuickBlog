@@ -30,7 +30,7 @@ const AddBlog = () => {
         try {
             const prompt = `Write a well-structured, engaging blog post with the title: "${title}". Include an introduction, a few body sections, and a short conclusion. Return plain text with paragraph breaks, no markdown symbols.`;
             const data = await generateAiContent(prompt);
-            quillRef.current.setText(data.content);
+            quillRef.current.clipboard.dangerouslyPasteHTML(data.content);
         } catch (err) {
             console.error('AI generation failed:', err);
             setError('Failed to generate content. Please try again.');

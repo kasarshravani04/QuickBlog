@@ -71,7 +71,7 @@ public class BlogController {
             post.setSubTitle(req.getSubTitle());
             post.setDescription(req.getDescription());
             post.setCategory(req.getCategory());
-            post.setPublished(req.isPublished());
+            post.setPublished(req.isPublished()); // Lombok generates isPublished() for boolean published
             post.setImage(imageUrl);
 
             blogPostRepository.save(post);
