@@ -10,7 +10,7 @@ const readApiResponse = async (response) => {
 
 // --- AI & Blogs ---
 export const generateAiContent = async (prompt) => {
-    const response = await fetch(`${API_BASE_URL}/api/ai/generate`, {
+    const response = await fetch(`${API_BASE_URL}/api/blog/generate`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ prompt }),

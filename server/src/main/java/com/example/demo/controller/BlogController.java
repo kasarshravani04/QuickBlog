@@ -35,6 +35,9 @@ public class BlogController {
     @Value("${file.upload-dir:uploads}")
     private String uploadDir;
 
+    @Value("${app.base-url:http://localhost:8080}")
+    private String baseUrl;
+
     @GetMapping("/all")
     public ResponseEntity<?> getAllPublishedBlogs() {
         List<BlogPost> blogs = blogPostRepository.findByIsPublishedTrueOrderByCreatedAtDesc();
@@ -64,8 +67,7 @@ public class BlogController {
             Path filePath = uploadPath.resolve(filename);
             Files.copy(imageFile.getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);
 
-            String imageUrl = "http://localhost:8080/uploads/" + filename;
-
+            String imageUrl = baseUrl + "/uploads/" + filename;
             BlogPost post = new BlogPost();
             post.setTitle(req.getTitle());
             post.setSubTitle(req.getSubTitle());
